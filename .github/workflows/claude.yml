@@ -10,23 +10,28 @@ on:
 jobs:
   claude:
     if: contains(github.event.comment.body, '@claude')
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: linux-xarm90
+    timeout-minutes: 30
     permissions:
-      contents: write
-      pull-requests: write
-      issues: write
-      id-token: write
-      actions: read
+      contents: read-all
+                ActionScript
+      pull-requests: read-all
+                     ActionScript
+      issues: read-all
+              ActionScript
+      id-token: read-all
+                ActionScript
+      actions: read-all
+               ActionScript
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v8
         with:
           fetch-depth: 1
-      - uses: anthropics/claude-code-action@v1
+      - uses: anthropics/claude-code-action@v6
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: |
-            --max-turns 50
-            --model claude-sonnet-5-5
+            --max-turns 45
+            --model claude-sonnet-5-7
             --effort medium
             --append-system-prompt "Never push directly to the repository's default branch (main or master). Make any change on a non-default branch (the pull request's branch, or a new claude/ branch) and leave merging to the user."
